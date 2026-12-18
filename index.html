@@ -47,6 +47,14 @@ h2 span{color:var(--blue)}
 .sub{color:var(--muted);margin-bottom:44px}
 .about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
 .about p{margin-bottom:16px;color:#374151;font-size:17px}.about strong{color:var(--ink)}
+.intro{font-size:20px!important;line-height:1.55;color:var(--ink)!important;margin-bottom:28px!important}
+.intro b{color:var(--blue);font-weight:700}
+.points{display:grid;gap:14px}
+.pt{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:.2s}
+.pt:hover{border-color:#bfd0ff;box-shadow:0 10px 24px rgba(37,99,235,.07)}
+.pi{flex:none;width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.pt h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.pt p{margin:0!important;font-size:15px!important;color:var(--muted)!important;line-height:1.6}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
 .stat{background:var(--soft);border-radius:16px;padding:22px}
 .stat b{font-size:32px;color:var(--blue);display:block;font-weight:800}
@@ -114,10 +122,13 @@ footer .links a:hover{border-color:var(--blue);color:#fff}
   <h2>The story <span>so far</span></h2>
   <div class="about">
     <div>
-      <p>I'm a <strong>Project Coordinator with 1+ years</strong> of experience delivering <strong>AI and fintech software</strong> end-to-end, from requirement gathering to sprint execution.</p>
-      <p>I've coordinated delivery of <strong>10+ projects</strong> across cross-functional teams, including ERP and fund management systems for government departments and <strong>AI-driven HR-tech products</strong>. Along the way I cut reporting turnaround from <strong>3 days to 1</strong>.</p>
-      <p>I work hands-on with <strong>Agile/Scrum, SDLC, JIRA and MS Project</strong>, and write <strong>BRD/FRD documents</strong> that turn business needs into specs engineers can build from.</p>
-      <p>I studied Mechanical Engineering at JECRC and started my career at Infosys. I'm now growing into a <strong>Project Manager / AI Project Manager</strong> role in AI and digital transformation.</p>
+      <p class="intro">Project Coordinator with <b>1+ years</b> of experience delivering <b>AI and fintech software</b>, from requirement gathering to sprint execution.</p>
+      <div class="points">
+        <div class="pt"><span class="pi">🚀</span><div><h4>What I deliver</h4><p>Coordinated 10+ projects across cross-functional teams, from government ERP and fund management systems to AI-driven HR-tech products.</p></div></div>
+        <div class="pt"><span class="pi">⚙️</span><div><h4>How I work</h4><p>Agile/Scrum, SDLC, JIRA and MS Project, plus BRD/FRD documents that turn business needs into specs engineers can build from.</p></div></div>
+        <div class="pt"><span class="pi">📈</span><div><h4>Impact</h4><p>Cut reporting turnaround from 3 days to 1 and kept parallel AI feature builds on schedule.</p></div></div>
+        <div class="pt"><span class="pi">🎯</span><div><h4>What's next</h4><p>B.Tech in Mechanical Engineering (JECRC), started at Infosys. Now growing into a Project Manager / AI Project Manager role.</p></div></div>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><b>10+</b><span>Projects coordinated</span></div>
