@@ -2,8 +2,8 @@
 
 **Aspiring Product Manager · AI Project Coordination · Agile & Scrum**
 
-🌐 **Live site:** https://YOUR-GITHUB-USERNAME.github.io
-💼 [LinkedIn](https://www.linkedin.com/in/akshatmangal) · ✉️ akshatmangal03112002@gmail.com · 📍 Ahmedabad, India
+🌐 **Live site:** https://akshatmangal312-create.github.io
+💼 [LinkedIn](https://www.linkedin.com/in/akshatmangal) · ✉️ akshatsrc@gmail.com · 📍 Ahmedabad, India
 
 ---
 
