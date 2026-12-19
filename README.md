@@ -8,7 +8,7 @@
 ---
 
 ## 👋 About
-Project Coordinator who plans, tracks and delivers AI-driven, fintech and GovTech projects across the full project lifecycle. Delivered **5+ projects end to end**, including an AI interview platform integrated with the company CRM portal. Skilled in requirement gathering, scope documentation (BRD/FRD/SRS), sprint planning in JIRA and stakeholder communication.
+Project Coordinator with **2+ years of work experience**, planning, tracking and delivering AI-driven, fintech and GovTech projects across the full project lifecycle. Delivered **5+ projects end to end**, including an AI interview platform integrated with the company CRM portal. Skilled in requirement gathering, scope documentation (BRD/FRD/SRS), sprint planning in JIRA and stakeholder communication.
 
 ## 💼 Experience
 | Period | Company | Role |
