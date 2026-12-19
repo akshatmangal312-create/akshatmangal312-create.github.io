@@ -1,31 +1,33 @@
 # Akshat Mangal — Portfolio
 
-**Aspiring Product Manager · AI Project Coordination · Agile & Scrum**
+**Project Coordinator · AI, Fintech & GovTech delivery · Agile & Scrum**
 
 🌐 **Live site:** https://akshatmangal312-create.github.io
-💼 [LinkedIn](https://www.linkedin.com/in/akshatmangal) · ✉️ akshatsrc@gmail.com · 📍 Ahmedabad, India
+💼 [LinkedIn](https://www.linkedin.com/in/akshatmangal) · ✉️ akshatsrc@gmail.com · 📍 Ahmedabad, India · 📄 [Download CV](Akshat_Mangal_Resume.pdf)
 
 ---
 
 ## 👋 About
-Project Coordinator with 1+ years delivering **AI and fintech software** end-to-end, from requirement gathering to sprint execution. I've coordinated **10+ projects** across cross-functional teams and cut reporting turnaround from **3 days to 1**. I'm growing into a **Project Manager / AI Project Manager** role.
+Project Coordinator who plans, tracks and delivers AI-driven, fintech and GovTech projects across the full project lifecycle. Delivered **5+ projects end to end**, including an AI interview platform integrated with the company CRM portal. Skilled in requirement gathering, scope documentation (BRD/FRD/SRS), sprint planning in JIRA and stakeholder communication.
 
 ## 💼 Experience
 | Period | Company | Role |
 |---|---|---|
-| Mar 2026 – Present | Relay Human Cloud | Project Management Trainee: AI HR-tech (Interview AI, resume scoring) |
-| Jul 2025 – Mar 2026 | Alight Technologies | Project Coordinator: Government ERP, rent/lease and fund management |
-| Aug 2022 – Jan 2023 | Infosys | System Engineer: SDLC, manual and Selenium testing |
+| Mar 2026 – Present | Relay Human Cloud | Project Coordinator (Project Management Trainee) |
+| Jul 2025 – Mar 2026 | Alight Consultants Pvt. Ltd. | Project Coordinator |
+| Jan 2025 – Jun 2025 | Nimble Cowork | Customer Relationship Associate |
+| Aug 2022 – Jan 2023 | Infosys | System Engineer |
 
 ## 🚀 Projects
-- **AI Interview Platform:** AI interviews for internal hiring
-- **AI Resume Scoring & Formatting:** parallel AI feature builds
-- **Government ERP & Fund Management:** FSSAI, Mahabeej
+- **AI Interview Platform:** AI interviews for internal hiring, integrated with the company CRM
+- **AI Workflows & HR-Tech Tools:** resume scoring, resume formatting, discovery call scoring
+- **Fintech & GovTech Delivery:** banking and payment API integrations, government projects
+- **Documentation Standards:** project audits and documentation standards across teams
 - **Student Attendance Webpage:** door kiosk linked to Google Sheets
 - **AI Motivational Podcast:** videos for engineering students
 
 ## 🛠️ Skills
-Agile/Scrum · SDLC · JIRA · MS Project · BRD/FRD · Requirement Gathering · Wireframes · Stakeholder Management · Product Management · AI
+Agile · Scrum · Sprint Planning · Backlog Management · SDLC · BRD/FRD/SRS · Process Flows · Wireframing · Stakeholder Management · JIRA · Whimsical · Zoho CRM · Generative AI · Prompt Engineering
 
 ## 🎓 Education
-- B.Tech Mechanical Engineering, JECRC Jaipur (2018–2022)
+B.Tech in Mechanical Engineering, Jaipur Engineering College & Research Centre (2018–2022), CGPA 8.35/10
