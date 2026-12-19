@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study: AI Mock Interview Platform — Akshat Mangal</title>
+<meta name="description" content="How Akshat Mangal coordinated delivery of a voice-driven AI mock-interview platform that cut the interview process from 10–15 days to 2–3 days.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Case study: AI Mock Interview Platform">
+<meta property="og:image" content="https://akshatmangal312-create.github.io/og-image.png">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1ea;--ink:#1c1917;--mut:#6b625c;--line:#e6ddd0;--coral:#ff5a3c;--y:#ffe27a;--m:#b9efd2;--s:#c4e3ff;--p:#ffd2e2;--card:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(#d8cdbd 1.1px,transparent 1.2px);background-size:22px 22px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.sg{font-family:"Space Grotesk",Inter,sans-serif}
+.hand{font-family:Caveat,cursive}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(245,241,234,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo b{width:36px;height:36px;border-radius:10px;background:var(--coral);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk";transform:rotate(-4deg)}
+.logo small{color:var(--mut);font-weight:500}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center;font-size:15px}
+nav ul a:hover{color:var(--coral)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;background:var(--ink);color:#fff!important;font-weight:600;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--coral);transition:.2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral)}
+.btn.alt{background:var(--card);color:var(--ink)!important;box-shadow:4px 4px 0 var(--ink)}
+/* hero */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.sprint{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.sprint i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #bbf7d0}
+.hey{font-size:30px;color:var(--coral);margin:22px 0 -6px;transform:rotate(-2deg);display:inline-block}
+h1{font-size:clamp(48px,7.4vw,88px);line-height:.98;letter-spacing:-.03em}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--y) 62%)}
+.lead{font-size:19px;color:var(--mut);max-width:520px;margin:22px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;max-width:560px}
+.mini div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut)}
+.mini b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--ink)}
+.stage{position:relative;height:520px}
+.polaroid{position:absolute;left:50%;top:40px;width:330px;margin-left:-165px;background:#fff;padding:14px 14px 56px;border-radius:6px;box-shadow:0 30px 60px rgba(60,40,20,.18);transform:rotate(-3deg)}
+.polaroid .ph{height:330px;border-radius:3px;overflow:hidden;position:relative;background:linear-gradient(160deg,#ffe9c9,#ffd2e2 55%,#c4e3ff)}
+.polaroid img{position:absolute;bottom:0;left:50%;width:112%;transform:translateX(-50%)}
+.polaroid p{position:absolute;bottom:12px;left:0;right:18px;text-align:right;font-size:26px}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(255,226,122,.75);transform:rotate(3deg);box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.note{position:absolute;width:170px;padding:16px 16px 18px;font-size:14px;font-weight:600;box-shadow:0 14px 26px rgba(60,40,20,.14);border-radius:2px 2px 14px 2px}
+.note .hand{display:block;font-size:24px;line-height:1.05;margin-bottom:4px}
+.n1{background:var(--y);left:-10px;top:10px;transform:rotate(-7deg)}
+.n2{background:var(--m);right:-10px;top:150px;transform:rotate(6deg)}
+.n3{background:var(--s);left:0;bottom:10px;transform:rotate(4deg)}
+.float{animation:float 6s ease-in-out infinite}.n2{animation-delay:-2s}.n3{animation-delay:-4s}
+@keyframes float{50%{translate:0 -10px}}
+/* sections */
+section{padding:90px 0}
+.kicker{font-family:"Space Grotesk";font-weight:700;color:var(--coral);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.02em;line-height:1.05;margin:8px 0 12px}
+.sub{color:var(--mut);font-size:17px;margin-bottom:44px;max-width:600px}
+/* ticket (about) */
+.ticket{display:grid;grid-template-columns:1.3fr 1fr;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.ticket .body{padding:34px}
+.tid{font-family:"Space Grotesk";font-size:13px;color:var(--mut);display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.tid span{background:var(--s);color:#1e3a8a;padding:2px 10px;border-radius:6px;font-weight:700}
+.ticket h3{font-size:28px;line-height:1.15;margin-bottom:14px}
+.ticket p{color:#44403c;margin-bottom:12px}
+.fields{background:#faf6ef;border-left:2px dashed var(--line);padding:30px}
+.fields dl{display:grid;grid-template-columns:110px 1fr;gap:14px 10px;font-size:14px}
+.fields dt{color:var(--mut)}.fields dd{font-weight:600}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.g{background:#dcfce7;color:#166534}.b{background:#dbeafe;color:#1e40af}.o{background:#ffedd5;color:#9a3412}
+/* board */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{background:rgba(255,253,249,.7);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.col h4{font-family:"Space Grotesk";display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:2px 4px 14px}
+.col h4 em{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:1px 9px}
+.tk{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;transition:.25s;position:relative}
+.tk:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.tk .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);font-weight:600}
+.tk h5{font-family:"Space Grotesk";font-size:19px;margin:8px 0 2px}
+.tk .role{font-size:14px;color:var(--mut);margin-bottom:10px}
+.tk ul{padding-left:17px;font-size:14px;color:#44403c}.tk li{margin-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:#f1ece4}
+.next{border-style:dashed;background:transparent;text-align:center;padding:28px 18px}
+.next .hand{font-size:28px;color:var(--coral)}
+.av{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+/* sticky projects */
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 26px}
+.notes .st{flex:0 0 calc((100% - 52px)/3)}
+@media(max-width:900px){.notes .st{flex-basis:calc((100% - 26px)/2)}}
+@media(max-width:560px){.notes .st{flex-basis:100%}}
+.st{padding:24px 22px 26px;min-height:230px;box-shadow:0 16px 28px rgba(60,40,20,.13);border-radius:3px 3px 18px 3px;transition:.3s;position:relative}
+.st:nth-child(5n+1){background:var(--y);transform:rotate(-2deg)}.st:nth-child(5n+2){background:var(--m);transform:rotate(1.5deg)}
+.st:nth-child(5n+3){background:var(--s);transform:rotate(-1deg)}.st:nth-child(5n+4){background:var(--p);transform:rotate(2deg)}.st:nth-child(5n+5){background:#ffd9b8;transform:rotate(-1.5deg)}
+.st:hover{transform:rotate(0) scale(1.04);z-index:2}
+.st:before{content:"";position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a73,var(--coral));box-shadow:0 3px 5px rgba(0,0,0,.2)}
+.st .ic{font-size:28px}.st h3{font-size:21px;margin:8px 0 2px;line-height:1.2}
+.st .hand{font-size:21px;color:#57534e}.st p{font-size:14.5px;margin-top:8px;color:#292524}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sk{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.sk h3{font-size:17px;margin-bottom:12px}
+.lbl{display:inline-block;margin:0 6px 8px 0;font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;border:1.5px solid var(--ink);background:#fff}
+.sk:nth-child(1) .lbl{background:var(--y)}.sk:nth-child(2) .lbl{background:var(--m)}.sk:nth-child(3) .lbl{background:var(--s)}.sk:nth-child(4) .lbl{background:var(--p)}
+.edu{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.edu div{flex:1;min-width:250px;background:var(--card);border:1.5px dashed #c9bda9;border-radius:16px;padding:20px}
+.edu b{font-family:"Space Grotesk";font-size:17px;display:block}.edu span{color:var(--mut);font-size:14px}
+/* footer */
+footer{background:var(--ink);color:#e7e5e4;padding:80px 0 30px;margin-top:40px}
+footer h2{color:#fff;max-width:700px}footer h2 em{font-style:normal;color:var(--y)}
+footer .cta{margin-top:30px}footer .btn{background:var(--coral);border-color:var(--coral);box-shadow:4px 4px 0 #fff}
+footer .btn.alt{background:transparent;color:#fff!important;border-color:#57534e;box-shadow:none}
+.copy{border-top:1px solid #3a3330;margin-top:60px;padding-top:22px;font-size:13px;color:#a8a29e;display:flex;justify-content:space-between}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .st.rv.in:nth-child(5n+1){transform:rotate(-2deg)}.js .st.rv.in:nth-child(5n+2){transform:rotate(1.5deg)}.js .st.rv.in:nth-child(5n+3){transform:rotate(-1deg)}.js .st.rv.in:nth-child(5n+4){transform:rotate(2deg)}.js .st.rv.in:nth-child(5n+5){transform:rotate(-1.5deg)}
+.js .st.rv.in:hover{transform:rotate(0) scale(1.04)}
+@media(max-width:900px){.logo small{display:none}nav ul{display:none}.hero .wrap,.ticket,.board{grid-template-columns:1fr}.stage{height:470px;max-width:420px;margin:0 auto;width:100%}.fields{border-left:none;border-top:2px dashed var(--line)}.copy{flex-direction:column;gap:6px}}
+@media(max-width:480px){.polaroid{width:270px;margin-left:-135px}.polaroid .ph{height:270px}.note{width:140px;font-size:12.5px;padding:12px}.note .hand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ---- case study ---- */
+.impact{margin-top:22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:18px;padding:22px 28px;box-shadow:6px 6px 0 var(--coral)}.impact div{display:flex;flex-direction:column}.impact .hand{color:var(--y);font-size:24px;line-height:1}.impact b{font-family:"Space Grotesk";font-size:clamp(30px,4vw,44px);line-height:1.1}.impact .arr{font-size:34px;color:var(--coral);font-weight:700}.impact p{flex:1;min-width:220px;color:#d6d3d1;font-size:16px}.impact p b{font-family:Inter;font-size:inherit;color:#fff}
+
+.crumbs{font-size:14px;color:var(--mut);margin-bottom:18px}.crumbs a{color:var(--coral);font-weight:600}
+.cs-hero{padding:56px 0 30px}
+.cs-hero h1{font-size:clamp(40px,6vw,72px)}
+.cs-hero .lead{max-width:720px}
+.snap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.snap div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.snap dt{font-size:12.5px;color:var(--mut);font-weight:600}.snap dd{font-family:"Space Grotesk";font-weight:700;font-size:17px;margin-top:4px;line-height:1.3}
+.cs section{padding:56px 0}
+.cs h2{font-size:clamp(28px,3.6vw,40px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:26px}
+.box h3{font-size:20px;margin-bottom:8px}.box p,.box li{color:#44403c;font-size:15.5px}.box ul{padding-left:18px}.box li{margin-bottom:7px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px;box-shadow:4px 4px 0 var(--ink);position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:14px;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Space Grotesk"}
+.step h4{font-family:"Space Grotesk";font-size:16px;margin:8px 0 4px}.step p{font-size:13.5px;color:var(--mut)}
+.qbar{display:flex;border-radius:12px;overflow:hidden;border:2px solid var(--ink);margin-top:14px;font-weight:600;font-size:13px}
+.qbar span{padding:12px 10px;text-align:center}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dec .st{min-height:0}
+.ch{display:grid;gap:14px}
+.chrow{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:10px}
+.chrow .p,.chrow .s{border-radius:14px;padding:16px 18px;font-size:14.5px}
+.chrow .p{background:#ffe4dc;border:1.5px solid #ffc4b4}.chrow .s{background:#dff7ea;border:1.5px solid #b6eccf}
+.chrow b{display:block;font-family:"Space Grotesk";font-size:13px;margin-bottom:4px}
+.chrow .ar{text-align:center;font-size:22px;color:var(--coral);font-weight:700}
+.arch{display:grid;grid-template-columns:1fr auto 1.2fr auto 1.4fr;align-items:center;gap:12px}
+.node{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:14px}
+.node small{display:block;color:var(--mut);font-weight:500;font-size:12.5px;margin-top:2px}
+.svcs{display:grid;gap:8px}.svcs .node{text-align:left;padding:10px 14px}
+.arrow{font-size:24px;color:var(--coral);font-weight:700}
+.stack .tag{font-size:13px;padding:5px 11px;background:#fff;border:1.5px solid var(--line)}
+.note-line{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:600px){.flow{grid-template-columns:1fr!important;gap:22px}.qbar{flex-direction:column}.qbar span{flex:none!important;text-align:left}}
+@media(max-width:900px){.snap{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.dec{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.arch{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.chrow{grid-template-columns:1fr}.chrow .ar{transform:rotate(90deg)}}
+</style>
+</head>
+<body class="cs">
+<nav><div class="wrap">
+  <a href="index.html" class="logo"><b>AM</b>Akshat Mangal <small>/ case-study</small></a>
+  <ul><li><a href="index.html#projects">← All projects</a></li></ul>
+</div></nav>
+
+<header class="cs-hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Portfolio</a> / <a href="index.html#projects">Projects</a> / AI Mock Interview Platform</div>
+  <span class="sprint"><i></i>Live in production · in-house tool</span>
+  <h1 style="margin-top:18px">AI Mock Interview <u>Platform</u></h1>
+  <p class="lead">A voice-driven AI interviewer that gives every candidate a realistic, company-specific practice interview on demand. It scores each answer and files the report straight into the company CRM.</p>
+  <dl class="snap">
+    <div><dt>My role</dt><dd>Project Coordinator</dd></div>
+    <div><dt>Worked with</dt><dd>AI Manager, Dev, QA &amp; Design</dd></div>
+    <div><dt>Type · Year</dt><dd>In-house AI tool · 2026</dd></div>
+    <div><dt>Status</dt><dd>Live, employee sign-in only</dd></div>
+  </dl>
+  <div class="impact rv"><div><span class="hand">before</span><b>10–15 days</b></div><div class="arr">→</div><div><span class="hand">after</span><b>2–3 days</b></div><p>Time to complete the full interview process, <b>including all interview rounds</b>. About <b>80% faster</b>.</p></div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <p class="kicker rv">The brief</p>
+  <h2 class="rv">Practice interviews that scale, and results everyone can see</h2>
+  <div class="two" style="margin-top:26px">
+    <div class="box rv"><h3>🎯 Goal</h3><p>Let a resource pick the company and job title they're preparing for, then get interviewed by an AI that asks role- and company-specific questions by voice, just like a real interview.</p></div>
+    <div class="box rv"><h3>📋 Requirements</h3><ul><li>Only company employees can sign in</li><li>Questions tailored to the chosen company and role</li><li>A clear, fair score and a written evaluation</li><li>Every report saved to the CRM automatically, with a PDF</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">How it works</p>
+  <h2 class="rv">The candidate journey in five steps</h2>
+  <div class="flow" style="margin-top:34px">
+    <div class="step rv"><h4>Sign in</h4><p>Microsoft sign-in, company accounts only.</p></div>
+    <div class="step rv"><h4>Set up</h4><p>Pick resource, company and job title; optionally upload a job description PDF.</p></div>
+    <div class="step rv"><h4>AI prepares</h4><p>GPT researches the company and writes exactly 10 questions.</p></div>
+    <div class="step rv"><h4>Voice interview</h4><p>The AI speaks each question; the candidate answers out loud.</p></div>
+    <div class="step rv"><h4>Score &amp; file</h4><p>Answers are scored, a report is shown, and a PDF is filed to the CRM.</p></div>
+  </div>
+  <div class="box rv" style="margin-top:26px"><h3>🧩 A fixed 10-question structure</h3><p>Every interview follows the same shape, so results are comparable across candidates:</p>
+    <div class="qbar"><span style="flex:1;background:var(--y)">Q1 · Tell me about yourself</span><span style="flex:3;background:var(--s)">Q2–4 · The company</span><span style="flex:3;background:var(--m)">Q5–7 · Behavioral</span><span style="flex:3;background:var(--p)">Q8–10 · Technical</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">Key product decisions</p>
+  <h2 class="rv">Choices that shaped the product</h2>
+  <div class="notes" style="margin-top:34px">
+    <div class="st rv"><div class="ic">⚖️</div><h3>Fair, explainable scoring</h3><p>Strong answers earn 8–9, weak ones stay low, and an unanswered interview scores 0/10 every time. No "hire / don't hire" recommendation, by design.</p></div>
+    <div class="st rv"><div class="ic">🗂️</div><h3>Dropdowns come from the CRM</h3><p>Company and resource lists are pulled from the CRM itself, so every report can be filed without mismatched names.</p></div>
+    <div class="st rv"><div class="ic">📎</div><h3>Every interview is recorded</h3><p>Finished or ended early, each session creates a CRM record with the score and a PDF of the full evaluation.</p></div>
+    <div class="st rv"><div class="ic">🎧</div><h3>Audio-only interview</h3><p>A voice-first flow keeps it close to a real interview and simple to use.</p></div>
+    <div class="st rv"><div class="ic">🔒</div><h3>Privacy first</h3><p>Company accounts only, no transcripts stored, and secret keys never reach the browser.</p></div>
+    <div class="st rv"><div class="ic">💸</div><h3>No extra hosting cost</h3><p>A custom domain with a free, auto-renewing HTTPS certificate runs on the existing cloud plan.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">Challenges</p>
+  <h2 class="rv">Blockers we cleared on the way</h2>
+  <div class="ch" style="margin-top:30px">
+    <div class="chrow rv"><div class="p"><b>Problem</b>The CRM only accepts company and resource names that exactly match its own lists, so some reports failed to file.</div><div class="ar">→</div><div class="s"><b>Solution</b>Sourced the dropdowns directly from the CRM's lists, with a database fallback, and sent values exactly as the CRM returns them.</div></div>
+    <div class="chrow rv"><div class="p"><b>Problem</b>The CRM's one-step file upload saved an empty file instead of the PDF report.</div><div class="ar">→</div><div class="s"><b>Solution</b>Switched to a verified multi-step upload that attaches the PDF reliably.</div></div>
+    <div class="chrow rv"><div class="p"><b>Problem</b>Restarting the microphone for every question caused audio errors, and the AI's own voice could be picked up as an answer.</div><div class="ar">→</div><div class="s"><b>Solution</b>One continuous listening session for the whole interview, with input ignored while the AI is speaking.</div></div>
+    <div class="chrow rv"><div class="p"><b>Problem</b>The AI sometimes returned a broken or cut-off evaluation, which could show raw code to the candidate.</div><div class="ar">→</div><div class="s"><b>Solution</b>A structured output mode plus automatic repair, so the report always displays cleanly.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">My role</p>
+  <h2 class="rv">What I owned as Project Coordinator</h2>
+  <div class="two" style="margin-top:26px">
+    <div class="box rv"><h3>🗺️ Planning &amp; scope</h3><ul><li>Partnered with the AI Manager to plan the platform and its automated workflows</li><li>Gathered requirements and defined the interview flow, scoring and CRM reporting</li><li>Broke the work into sprints and tracked progress in JIRA</li></ul></div>
+    <div class="box rv"><h3>🤝 Delivery &amp; alignment</h3><ul><li>Aligned priorities across Development, QA and Design</li><li>Tracked blockers, such as the CRM filing issues, until they were resolved</li><li>Coordinated the CRM integration and testing, and documented the platform to team standards</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">Under the hood</p>
+  <h2 class="rv">How the pieces connect</h2>
+  <div class="arch rv" style="margin-top:30px">
+    <div class="node">🧑‍💻 Candidate<small>browser · voice</small></div><div class="arrow">→</div>
+    <div class="node">Web app<small>React front end · Python (Flask) back end · Microsoft sign-in</small></div><div class="arrow">→</div>
+    <div class="svcs"><div class="node">🧠 Azure OpenAI (GPT-4.1)<small>company research · questions · scoring</small></div><div class="node">🗣️ Azure Speech<small>text-to-speech · speech-to-text</small></div><div class="node">🗄️ Azure SQL<small>job titles · fallback lists</small></div><div class="node">📇 Company CRM<small>report record + PDF</small></div></div>
+  </div>
+  <div class="tags stack rv" style="margin-top:22px"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">Azure OpenAI</span><span class="tag">Azure Speech</span><span class="tag">Azure SQL</span><span class="tag">Microsoft Entra ID</span><span class="tag">Docker</span><span class="tag">Azure Web App</span><span class="tag">CRM API</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker rv">Outcome</p>
+  <h2 class="rv">Live and filing reports automatically</h2>
+  <div class="two" style="margin-top:26px">
+    <div class="box rv"><h3>✅ Delivered</h3><ul><li><b>Interview process cut from 10–15 days to 2–3 days</b>, including all rounds</li><li>In production for employees on a company domain</li><li>Every mock interview produces a scored report and PDF in the CRM, with no manual entry</li><li>Consistent 10-question interviews make candidates easy to compare</li></ul></div>
+    <div class="box rv"><h3>💡 What I learned</h3><ul><li>Integrations decide whether a product works: the CRM rules shaped the whole design</li><li>Clear, fair scoring builds trust in an AI tool</li><li>Tracking blockers early keeps an AI project on schedule</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="kicker" style="color:var(--y)">Next sprint</p>
+  <h2>Want a coordinator who ships AI products like this?</h2>
+  <div class="cta"><a href="mailto:akshatsrc@gmail.com" class="btn">✉️ Email me</a><a href="https://www.linkedin.com/in/akshatmangal" target="_blank" rel="noopener" class="btn alt">LinkedIn ↗</a><a href="index.html" class="btn alt">← Back to portfolio</a></div>
+  <div class="copy"><span>© 2026 Akshat Mangal · Ahmedabad</span><a href="#">Back to top ↑</a></div>
+</div></footer>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(Math.max(i,0)%6)*0.08+'s';io.observe(el)});})();
+</script>
+</body>
+</html>
